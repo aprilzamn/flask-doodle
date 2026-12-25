@@ -1,0 +1,24 @@
+<html>
+  <body>
+    <h1>Welcome to {{ restaurant_name }}!</h1>
+    <p>Current time: {{ time }}. Here is our menu:</p>
+    
+    <ul>
+      {% for item in menu_items %}
+        <li>
+          <a target="_blank" href="{{ url_for('show_menu_item', id=item.id) }}">
+            {{ item.name }}
+          </a> - ${{ item.price }}
+        </li>
+      {% endfor %}
+    </ul> 
+
+    <h2>Add a New Dish</h2>
+    <form action="{{ url_for('create_menu_item') }}" method="POST">
+      Dish Name: <input name="name" /><br />
+      Price: <input name="price" type="number" step="0.01" /><br />
+      Description: <textarea name="description"></textarea><br />
+      <input type="submit" value="Add to Menu" />
+    </form>
+  </body>
+</html>
